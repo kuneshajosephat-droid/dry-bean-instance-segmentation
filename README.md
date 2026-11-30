@@ -95,7 +95,16 @@ The script expects the corrected dataset folder to contain `images/` and `annota
 Run: ```bash
 python 01_dataset_and_untrained_baseline.py --dataset "path/to/dry_bean_dataset_corrected_196"
 
+## Model comparison
 
+I trained a Mini Mask R-CNN from scratch to segment intact dry beans and
+broken fragments. It has 665,205 parameters, or 1.50% of the original
+COCO-pretrained model's parameter count.
+
+On the same 20 held-out photos, the mini-network achieved a mask mAP of
+0.5183, compared with 0.6464 for the fine-tuned Part 1 model. The gap
+was larger at AP75 than at AP50, suggesting that the mini-network had
+more difficulty matching the annotated outlines closely.
 
 
 ## Method Paper
@@ -126,6 +135,5 @@ Part 2: Training from Scratch
 2. Train the network without pretrained weights.
 3. Compare it with the fine-tuned Mask R-CNN on the same held-out test set using mask average precision, parameter count, and inference time.
 
-Current Status
-
-Annotation corrections, duplicate removal, dataset validation, and partitioning are complete. Pretrained inference and adapted baseline evaluation without training are complete. Fine-tuning, training from scratch, and deployment remain planned.
+# Current Status
+Training and evaluation are complete. Deployment is in progress.
